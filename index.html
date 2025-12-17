@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    
+    <!-- PWA / Mobile Configs -->
+    <title>REFÚGIO - Devocional Diário</title>
+    <meta name="description" content="Um aplicativo de devocional diário focado em paz, profundidade bíblica e descanso espiritual.">
+    <link rel="manifest" href="/manifest.json">
+    
+    <!-- Theme Colors -->
+    <meta name="theme-color" content="#050D10">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Refúgio">
+
+    <!-- Icons -->
+    <link rel="apple-touch-icon" href="https://images.unsplash.com/photo-1507692049790-de58293a469d?ixlib=rb-1.2.1&auto=format&fit=crop&w=180&q=80">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://images.unsplash.com/photo-1507692049790-de58293a469d?ixlib=rb-1.2.1&auto=format&fit=crop&w=32&q=80">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Merriweather:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              sanc: {
+                bg: '#050D10',
+                surface: '#0E1C21',
+                surface_light: '#16282E',
+                text: '#E8ECEC',
+                muted: '#9CA3AF',
+                subtle: '#4B5563',
+                accent: '#64D2C1',
+                accent_glow: '#2DD4BF',
+                gold: '#D4B483',
+              }
+            },
+            fontFamily: {
+              sans: ['Inter', 'system-ui', 'sans-serif'],
+              serif: ['Merriweather', 'Georgia', 'serif'],
+            },
+            animation: {
+              'fade-in': 'fadeIn 1.5s cubic-bezier(0.2, 0.8, 0.2, 1)',
+              'fade-in-up': 'fadeInUp 1.8s cubic-bezier(0.2, 0.8, 0.2, 1)',
+              'pulse-slow': 'pulseSlow 8s infinite ease-in-out',
+              'float': 'float 10s ease-in-out infinite',
+              'scale-in': 'scaleIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1)',
+              'step-enter': 'stepEnter 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+              'float-up': 'floatUp 5s cubic-bezier(0.2, 0.4, 0.3, 1) forwards',
+              'shimmer': 'shimmer 3s infinite linear',
+            },
+            keyframes: {
+              fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+              fadeInUp: { '0%': { transform: 'translateY(40px)', opacity: '0' }, '100%': { transform: 'translateY(0)', opacity: '1' } },
+              scaleIn: { '0%': { transform: 'scale(0.96)', opacity: '0' }, '100%': { transform: 'scale(1)', opacity: '1' } },
+              pulseSlow: { '0%, 100%': { opacity: '1', transform: 'scale(1)' }, '50%': { opacity: '0.85', transform: 'scale(1.02)' } },
+              float: { '0%, 100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-15px)' } },
+              stepEnter: { '0%': { opacity: '0', transform: 'translateY(20px) scale(0.98)' }, '100%': { opacity: '1', transform: 'translateY(0) scale(1)' } },
+              floatUp: { 
+                '0%': { transform: 'translateY(50px) scale(0)', opacity: '0' },
+                '20%': { opacity: '0.4' },
+                '80%': { opacity: '0.2' },
+                '100%': { transform: 'translateY(-120px) scale(1.2)', opacity: '0' }
+              },
+              shimmer: {
+                '0%': { backgroundPosition: '-200% 0' },
+                '100%': { backgroundPosition: '200% 0' }
+              }
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+      body { background-color: #050D10; color: #E8ECEC; font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; overscroll-behavior-y: none; }
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      .glass-base { background: linear-gradient(180deg, rgba(22, 40, 46, 0.7) 0%, rgba(14, 28, 33, 0.6) 100%); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.06); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3); }
+      .glass-base:active { background: linear-gradient(180deg, rgba(22, 40, 46, 0.8) 0%, rgba(14, 28, 33, 0.7) 100%); }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.561.0",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "html2canvas": "https://esm.sh/html2canvas@1.4.1"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
